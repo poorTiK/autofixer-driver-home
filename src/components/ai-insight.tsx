@@ -4,8 +4,8 @@ import { Fragment, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { monthlyCostsData, tipsData } from '../data';
-import { monthlyCosts } from '../domain/costs';
+import { tipsData } from '../data';
+import { monthlyCosts, randomAmounts, type MonthlyCosts } from '../domain/costs';
 import { pickTip, type Tip } from '../domain/tip';
 import { colors, radius, sizes, spacing, typography } from '../theme';
 import { CostChart } from './cost-chart';
@@ -17,11 +17,13 @@ type Props = { today: Date; open: boolean; onOpenChange: (open: boolean) => void
 export function AiInsight({ today, open, onOpenChange }: Props) {
   const insets = useSafeAreaInsets();
   const [tip, setTip] = useState<Tip>();
+  const [costs, setCosts] = useState<MonthlyCosts>();
   const title = useRef<ComponentRef<typeof Text>>(null);
 
   const show = () => {
     if (open) return;
     setTip(pickTip(tipsData, tip, Math.random));
+    setCosts(monthlyCosts(randomAmounts(Math.random), today));
     onOpenChange(true);
   };
 
@@ -77,9 +79,11 @@ export function AiInsight({ today, open, onOpenChange }: Props) {
                 {tip.text}
               </Text>
             </DrawerItem>
-            <DrawerItem index={3}>
-              <CostChart costs={monthlyCosts(monthlyCostsData, today)} />
-            </DrawerItem>
+            {costs && (
+              <DrawerItem index={3}>
+                <CostChart costs={costs} />
+              </DrawerItem>
+            )}
           </Fragment>
         )}
       </Drawer>

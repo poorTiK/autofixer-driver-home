@@ -1,5 +1,4 @@
-import { monthlyCostsData } from '../data';
-import { formatEuros, monthlyCosts } from './costs';
+import { formatEuros, monthlyCosts, randomAmounts } from './costs';
 
 const amounts = [95, 180, 60, 310, 85, 122];
 const month = (year: number, monthIndex: number) => new Date(year, monthIndex, 1);
@@ -42,7 +41,19 @@ test('an amount is in euros, with a separator for thousands', () => {
   expect(formatEuros(1_200)).toBe('€1,200');
 });
 
-test('the data gives an average of €142', () => {
-  expect(monthlyCostsData).toHaveLength(6);
-  expect(monthlyCosts(monthlyCostsData, new Date(2026, 11, 16)).average).toBe(142);
+describe('random amounts', () => {
+  test.each([
+    [0, 50],
+    [0.5, 200],
+    [0.999999, 350],
+  ])('with the random value %d are €%i', (random, amount) => {
+    expect(randomAmounts(() => random)).toEqual(Array(6).fill(amount));
+  });
+
+  test('take a new random value for each month', () => {
+    const values = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+    let next = 0;
+
+    expect(randomAmounts(() => values[next++])).toEqual([50, 80, 110, 140, 170, 200]);
+  });
 });

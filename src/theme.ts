@@ -33,6 +33,8 @@ export const motion = {
     maxPullUp: 48,
   },
   drawerItem: { stagger: 50, offset: 12, duration: 400, dampingRatio: 1 },
+  // The delay lets the drawer show the chart before the bars grow.
+  chartBar: { delay: 250, stagger: 60, duration: 500, easing: 'ease-out' },
 } as const;
 
 export const typography = {

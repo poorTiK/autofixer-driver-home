@@ -1,10 +1,14 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { formatEuros, type MonthlyCosts } from '../domain/costs';
-import { colors, sizes, spacing, typography } from '../theme';
+import { colors, motion, sizes, spacing, typography } from '../theme';
 
 export function CostChart({ costs }: { costs: MonthlyCosts }) {
   const { width, fontScale } = useWindowDimensions();
+  // A CSS animation does not obey reduce motion by itself.
+  const reduced = useReducedMotion();
+  const { delay, stagger, duration, easing } = motion.chartBar;
   // Large text does not fit 6 amounts side by side, so the bars go on more rows.
   const fits = (columns: number) =>
     (width - 2 * spacing.l) / columns >= sizes.chartColumn * fontScale;
@@ -17,7 +21,7 @@ export function CostChart({ costs }: { costs: MonthlyCosts }) {
         Average: {formatEuros(costs.average)} per month
       </Text>
       <View style={styles.bars}>
-        {costs.months.map(({ month, amount }) => (
+        {costs.months.map(({ month, amount }, index) => (
           <View
             key={month.getTime()}
             accessible
@@ -28,7 +32,22 @@ export function CostChart({ costs }: { costs: MonthlyCosts }) {
             <Text dynamicTypeRamp="footnote" style={styles.amount}>
               {formatEuros(amount)}
             </Text>
-            <View style={[styles.bar, { height: (amount / max) * sizes.chartBarMaxHeight }]} />
+            <Animated.View
+              style={[
+                styles.bar,
+                { height: (amount / max) * sizes.chartBarMaxHeight },
+                !reduced && {
+                  animationName: {
+                    from: { transform: [{ scaleY: 0 }] },
+                    to: { transform: [{ scaleY: 1 }] },
+                  },
+                  animationDelay: delay + index * stagger,
+                  animationDuration: duration,
+                  animationTimingFunction: easing,
+                  animationFillMode: 'backwards',
+                },
+              ]}
+            />
             <Text dynamicTypeRamp="footnote" style={styles.month}>
               {month.toLocaleDateString('en-US', { month: 'short' })}
             </Text>
@@ -51,6 +70,6 @@ const styles = StyleSheet.create({
   },
   column: { alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.xs },
   amount: { ...typography.smallStrong, color: colors.text },
-  bar: { alignSelf: 'stretch', backgroundColor: colors.accent },
+  bar: { alignSelf: 'stretch', transformOrigin: 'bottom', backgroundColor: colors.accent },
   month: { ...typography.small, color: colors.textMuted },
 });

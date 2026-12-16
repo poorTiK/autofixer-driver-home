@@ -2,6 +2,15 @@ export type MonthlyCost = { month: Date; amount: number };
 
 export type MonthlyCosts = { months: MonthlyCost[]; average: number };
 
+const COST_MONTHS = 6;
+const DEMO_AMOUNT = { min: 50, max: 350 };
+
+export const randomAmounts = (random: () => number) =>
+  Array.from(
+    { length: COST_MONTHS },
+    () => DEMO_AMOUNT.min + Math.floor(random() * (DEMO_AMOUNT.max - DEMO_AMOUNT.min + 1)),
+  );
+
 /** The amounts are of the complete months before the current month, oldest first. */
 export function monthlyCosts(amounts: number[], today: Date): MonthlyCosts {
   const months = amounts.map((amount, index) => ({
