@@ -7,23 +7,46 @@ The home screen of a driver app. It shows the car status, the service items that
 
 The drawer shows one tip and the monthly costs of the last 6 complete months. The amounts are random demo values.
 
-## Run
+## Decision note
 
-You need Expo Go for SDK 58 on an iOS or Android device, or on a simulator.
+The home screen shows the car photo, one summary of what needs attention, and four service items with the most urgent item first. It answers the first question of a driver, "Does my car need something now?", so the driver does not depend on another person. Each status has words and a color, so color is never the only signal. A service item changes to "Done" only after a second tap, which prevents a mistake. The tip and the monthly costs are in the "AI insight" drawer, because they are useful but not urgent; they are local demo data, and the app makes no LLM call.
 
-1. Install the dependencies:
+## Run in the emulator
+
+You need Node.js 22.13 or later (or 24.3 or later, or 26). The app runs in Expo Go, so you do not need a native build.
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+### iOS Simulator (macOS only)
+
+1. Install Xcode, and install one iOS Simulator runtime in its settings.
+2. Start the app:
 
    ```bash
-   npm install
+   npx expo start --ios
    ```
 
-2. Start the development server:
+3. If Expo asks to install Expo Go on the simulator, accept.
+
+### Android emulator
+
+Nobody tested the app on Android, because the development Mac has no Android SDK.
+
+1. Install Android Studio, and create a virtual device in the Device Manager.
+2. Start the virtual device.
+3. Start the app:
 
    ```bash
-   npx expo start
+   npx expo start --android
    ```
 
-3. Scan the QR code with the phone, or press `i` to open the iOS Simulator.
+### Real phone
+
+Install Expo Go for SDK 58, run `npx expo start`, and scan the QR code.
 
 ## Build and test
 
