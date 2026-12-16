@@ -4,24 +4,31 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { carData, serviceItemsData } from '../data';
-import { assessServiceItems, createServiceItems, summarize } from '../domain/service';
+import { assessServiceItems, createServiceItems, markDone, summarize } from '../domain/service';
 import { colors, spacing } from '../theme';
+import { AiInsight } from './ai-insight';
 import { Hero } from './hero';
 import { ServiceList } from './service-list';
 
 export function HomeScreen() {
   const insets = useSafeAreaInsets();
   const [today] = useState(() => new Date());
-  const [items] = useState(() => createServiceItems(serviceItemsData, today));
+  const [items, setItems] = useState(() => createServiceItems(serviceItemsData, today));
+  const [insightOpen, setInsightOpen] = useState(false);
   const assessed = assessServiceItems(items, carData.mileage, today);
 
   return (
     <View style={styles.screen}>
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.l }]}
+        contentContainerStyle={styles.content}
+        accessibilityElementsHidden={insightOpen}
+        importantForAccessibility={insightOpen ? 'no-hide-descendants' : 'auto'}
       >
         <Hero car={carData} summary={summarize(assessed)} />
-        <ServiceList items={assessed} />
+        <ServiceList
+          items={assessed}
+          onDone={(id) => setItems((current) => markDone(current, id, carData.mileage, today))}
+        />
       </ScrollView>
       {/* Keeps the status bar readable when text scrolls below it. */}
       <LinearGradient
@@ -29,12 +36,13 @@ export function HomeScreen() {
         pointerEvents="none"
         style={[styles.statusBarFade, { height: insets.top + spacing.l }]}
       />
+      <AiInsight open={insightOpen} onOpenChange={setInsightOpen} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { gap: spacing.xl },
+  content: { gap: spacing.xl, paddingBottom: spacing.l },
   statusBarFade: { position: 'absolute', top: 0, left: 0, right: 0 },
 });
