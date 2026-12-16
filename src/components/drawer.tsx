@@ -1,15 +1,7 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  BackHandler,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { BackHandler, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   GestureDetector,
   usePanGesture,
@@ -130,20 +122,13 @@ export function Drawer({ open, onClose, onOpened, children }: Props) {
 
   return (
     <View
-      accessibilityElementsHidden={!open}
-      accessibilityViewIsModal={open}
-      importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
+      aria-hidden={!open}
       onAccessibilityEscape={() => close()}
       pointerEvents={open ? 'auto' : 'none'}
       style={[styles.container, { paddingTop: insets.top + spacing.l }]}
     >
       <Animated.View style={[styles.backdrop, backdropStyle]}>
-        <Pressable
-          accessible={false}
-          importantForAccessibility="no"
-          onPress={() => close()}
-          style={StyleSheet.absoluteFill}
-        />
+        <Pressable aria-hidden onPress={() => close()} style={StyleSheet.absoluteFill} />
       </Animated.View>
       <Animated.View
         onLayout={(event) => height.set(event.nativeEvent.layout.height)}
@@ -189,9 +174,7 @@ export function Drawer({ open, onClose, onOpened, children }: Props) {
   );
 }
 
-type DrawerItemProps = { index: number; style?: StyleProp<ViewStyle>; children: ReactNode };
-
-export function DrawerItem({ index, style, children }: DrawerItemProps) {
+export function DrawerItem({ index, children }: { index: number; children: ReactNode }) {
   const { stagger, offset, duration, dampingRatio } = motion.drawerItem;
   const translateY = useReducedMotion() ? 0 : offset;
   return (
@@ -201,7 +184,6 @@ export function DrawerItem({ index, style, children }: DrawerItemProps) {
         .springify(duration)
         .dampingRatio(dampingRatio)
         .reduceMotion(reduceMotion)}
-      style={style}
     >
       {children}
     </Animated.View>

@@ -6,7 +6,7 @@
   },
   {
     "title": "Remove weight that you do not need",
-    "text": "A heavy boot or an empty roof box makes the engine work harder. Remove them before a long trip.",
+    "text": "A full boot or a roof box makes the engine work harder. Take out what you do not use.",
     "symbol": { "ios": "suitcase.fill", "android": "luggage" }
   },
   {

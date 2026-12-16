@@ -25,16 +25,13 @@ export function AiInsight({ open, onOpenChange }: Props) {
 
   return (
     <>
-      <View
-        importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}
-        style={[styles.bar, { paddingBottom: insets.bottom + spacing.s }]}
-      >
+      <View aria-hidden={open} style={[styles.bar, { paddingBottom: insets.bottom + spacing.s }]}>
         <LinearGradient
           colors={[colors.backgroundClear, colors.background]}
           pointerEvents="none"
           style={styles.barFade}
         />
-        <PressScale onPress={show} style={styles.button}>
+        <PressScale accessibilityLabel="AI insight" onPress={show} style={styles.button}>
           <SymbolView
             name={{ ios: 'sparkles', android: 'auto_awesome' }}
             size={sizes.icon}
@@ -54,12 +51,14 @@ export function AiInsight({ open, onOpenChange }: Props) {
       >
         {tip && (
           <Fragment key={tip.title}>
-            <DrawerItem index={0} style={styles.tipPanel}>
-              <SymbolView
-                name={tip.symbol as SymbolViewProps['name']}
-                size={sizes.tipIcon}
-                tintColor={colors.accent}
-              />
+            <DrawerItem index={0}>
+              <View aria-hidden style={styles.tipPanel}>
+                <SymbolView
+                  name={tip.symbol as SymbolViewProps['name']}
+                  size={sizes.tipIcon}
+                  tintColor={colors.accent}
+                />
+              </View>
             </DrawerItem>
             <DrawerItem index={1}>
               <Text
@@ -85,7 +84,7 @@ export function AiInsight({ open, onOpenChange }: Props) {
 
 const styles = StyleSheet.create({
   bar: { paddingHorizontal: spacing.l },
-  barFade: { position: 'absolute', left: 0, right: 0, bottom: '100%', height: spacing.l },
+  barFade: { position: 'absolute', left: 0, right: 0, top: -spacing.l, height: spacing.l },
   button: {
     flexDirection: 'row',
     alignItems: 'center',

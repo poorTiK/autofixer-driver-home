@@ -21,6 +21,7 @@ export function HomeScreen() {
     <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
+        accessibilityElementsHidden={insightOpen}
         importantForAccessibility={insightOpen ? 'no-hide-descendants' : 'auto'}
       >
         <Hero car={carData} summary={summarize(assessed)} />
