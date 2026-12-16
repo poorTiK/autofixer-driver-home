@@ -30,4 +30,4 @@ human    run the manual test, review on GitHub ─► session: implement-issue r
 
 ## Template
 
-This section belongs to the project. This process comes from `Walde-Purdik/project-template` at commit `{{TEMPLATE_COMMIT}}`. The README of that repo tells how to copy its updates into this project.
+This section belongs to the project. This process comes from `Walde-Purdik/project-template` at commit `c7cc5a58d04b3a08174ed8e927dee0f293ed9046`. The README of that repo tells how to copy its updates into this project.
