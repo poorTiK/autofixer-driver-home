@@ -23,6 +23,10 @@ The mileage and the date at which a service item was last serviced.
 The distance, the time, or both that can pass after the last service before a service item is due. When an item has both, the limit that comes first applies.
 _Avoid_: Period, frequency
 
+**Limit**:
+One part of the interval of a service item: the distance or the time. Each limit has its own status.
+_Avoid_: Threshold, constraint
+
 **Used part**:
 The share of the interval that has passed since the last service. It is 0% immediately after "Done" and more than 100% when the service item is overdue.
 _Avoid_: Progress, wear
