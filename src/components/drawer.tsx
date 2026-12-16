@@ -71,7 +71,7 @@ export function Drawer({ open, onClose, onOpened, children }: Props) {
       return true;
     });
     return () => back.remove();
-    // The other values do not change while the drawer is open.
+    // Only a change of `open` can start this animation. A new render must not restart it.
   }, [open]);
 
   const startDrag = (event: PanGestureActiveEvent) => {
@@ -98,7 +98,7 @@ export function Drawer({ open, onClose, onOpened, children }: Props) {
     position.set(withSpring(0, { ...motion.drawer.return, velocity, reduceMotion }));
     scheduleOnRN(impactAsync, ImpactFeedbackStyle.Light);
   };
-  // The content scrolls when it does not fit. Then only the header drags the drawer.
+  // A drag on content that scrolls must scroll it, not close the drawer.
   const contentDrag = usePanGesture({
     enabled: !scrollable,
     onActivate: startDrag,
