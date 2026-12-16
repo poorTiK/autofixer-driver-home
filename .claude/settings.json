@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(.claude/rules/**)",
+      "Edit(docs/**)",
+      "Bash(mkdir:*)",
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "WebSearch"
+    ]
+  },
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git.py\"" }
+        ]
+      }
+    ]
+  }
+}
