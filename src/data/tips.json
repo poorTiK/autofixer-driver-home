@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Check the tyre pressure each month",
+    "text": "Low pressure uses more fuel and wears the tyres faster. Check it when the tyres are cold.",
+    "symbol": { "ios": "gauge.medium", "android": "speed" }
+  },
+  {
+    "title": "Remove weight that you do not need",
+    "text": "A heavy boot or an empty roof box makes the engine work harder. Remove them before a long trip.",
+    "symbol": { "ios": "suitcase.fill", "android": "luggage" }
+  },
+  {
+    "title": "Brake early and smoothly",
+    "text": "Look far ahead and release the accelerator sooner. The brake pads last longer, and the trip is calmer.",
+    "symbol": { "ios": "leaf.fill", "android": "eco" }
+  },
+  {
+    "title": "Look after the battery in winter",
+    "text": "Short trips in the cold do not charge the battery fully. A longer drive each week helps it.",
+    "symbol": { "ios": "battery.100.bolt", "android": "battery_charging_full" }
+  },
+  {
+    "title": "Check the lights each month",
+    "text": "Walk around the car with the lights on. A broken bulb is easy to miss from the driver's seat.",
+    "symbol": { "ios": "headlight.low.beam.fill", "android": "highlight" }
+  },
+  {
+    "title": "Use the air conditioning all year",
+    "text": "Run it for ten minutes every few weeks, also in winter. This keeps the seals in good condition.",
+    "symbol": { "ios": "snowflake", "android": "ac_unit" }
+  }
+]
