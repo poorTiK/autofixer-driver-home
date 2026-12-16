@@ -33,6 +33,8 @@ export const motion = {
     maxPullUp: 48,
   },
   drawerItem: { stagger: 50, offset: 12, duration: 400, dampingRatio: 1 },
+  // The delay lets the drawer show the chart before the bars grow.
+  chartBar: { delay: 250, stagger: 60, duration: 500, easing: 'ease-out' },
 } as const;
 
 export const typography = {
@@ -59,4 +61,7 @@ export const sizes = {
   drawerHandle: { width: 36, height: 4 },
   tipPanel: 160,
   tipIcon: 72,
+  chartBarMaxHeight: 96,
+  // The narrowest chart column at the default text size.
+  chartColumn: 44,
 } as const;
