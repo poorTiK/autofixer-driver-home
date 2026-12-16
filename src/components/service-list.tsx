@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, View, type PressableProps } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 
 import { describeItem, describeLimit, type AssessedItem, type ServiceItem } from '../domain/service';
@@ -37,16 +37,17 @@ export function ServiceList({ items, onDone }: Props) {
     return () => clearTimeout(timer);
   }, [confirming]);
 
-  const handlePress = (item: ServiceItem) => {
+  const handlePress = (item: ServiceItem, touchTime: number) => {
     if (confirming?.id !== item.id) {
-      setConfirming({ id: item.id, since: Date.now() });
+      setConfirming({ id: item.id, since: touchTime });
       // Queued, because VoiceOver can drop an announcement that comes directly after a tap.
       AccessibilityInfo.announceForAccessibilityWithOptions(buttonLabel('Confirm', item), {
         queue: true,
       });
       return;
     }
-    if (Date.now() - confirming.since < CONFIRM_GUARD_MS) return;
+    // Touch times, because a busy JS thread can handle two slow taps at almost the same moment.
+    if (touchTime - confirming.since < CONFIRM_GUARD_MS) return;
     setConfirming(undefined);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     onDone(item.id);
@@ -59,14 +60,14 @@ export function ServiceList({ items, onDone }: Props) {
           key={assessed.item.id}
           assessed={assessed}
           confirming={confirming?.id === assessed.item.id}
-          onPress={() => handlePress(assessed.item)}
+          onPress={({ nativeEvent }) => handlePress(assessed.item, nativeEvent.timestamp)}
         />
       ))}
     </View>
   );
 }
 
-type RowProps = { assessed: AssessedItem; confirming: boolean; onPress: () => void };
+type RowProps = { assessed: AssessedItem; confirming: boolean; onPress: PressableProps['onPress'] };
 
 function ServiceRow({ assessed, confirming, onPress }: RowProps) {
   const { item, limit } = assessed;
