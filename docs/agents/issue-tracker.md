@@ -91,4 +91,5 @@ The issues are on a GitHub Project that is linked to this repo. `docs/agents/boa
 
 This section belongs to the project. Add the `complex` label to a ticket that touches one of these areas:
 
-{{COMPLEX_TRIGGERS}}
+- Gesture and animation code.
+- Image placing and scaling.

@@ -4,11 +4,11 @@ This file gives guidance to Claude Code (claude.ai/code) for work in this reposi
 
 ## Project
 
-{{PURPOSE}}
+The home screen of a driver app. It shows the car status, the service items that need attention, and an "AI Insights" drawer.
 
-- **Users:** {{USERS}}
-- **Platform and stack:** {{STACK}}
-- **Out of scope:** {{OUT_OF_SCOPE}}
+- **Users:** Car owners.
+- **Platform and stack:** iOS and Android, with Expo, React Native and TypeScript. The data is local JSON. There is no backend.
+- **Out of scope:** A backend, login, real LLM calls, and more than one screen.
 
 ## Rules
 
@@ -17,7 +17,7 @@ The detailed rules are in `.claude/rules/`. Claude Code loads them in every sess
 | Rule | Covers |
 | --- | --- |
 | `.claude/rules/architecture.md` | The architectural contract: platform, structure, data, errors, testing. |
-| `.claude/rules/build-and-run.md` | The build, test and run commands, and the limits for agents. |
+| `.claude/rules/build-and-run.md` | The build, test and run commands, the visual check, and the limits for agents. |
 | `.claude/rules/known-constraints.md` | The constraints that cost a crash or a debug loop to find. Read the relevant entries before you work on the surface that they name. |
 | `.claude/rules/no-overhead.md` | The core principle: each change is as small as the requirement allows. |
 | `.claude/rules/comments.md` | When a code comment is justified. |
