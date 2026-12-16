@@ -13,7 +13,7 @@ export const colors = {
 
 export const spacing = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
-export const radius = { row: 12, button: 12 } as const;
+export const radius = { row: 12 } as const;
 
 export const motion = {
   press: { scale: 0.97, duration: 120 },

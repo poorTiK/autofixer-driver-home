@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     marginVertical: -spacing.xs,
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.l,
-    borderRadius: radius.button,
+    borderRadius: radius.row,
     backgroundColor: colors.surfaceRaised,
   },
   buttonText: { ...typography.smallStrong, color: colors.text },

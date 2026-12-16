@@ -23,7 +23,7 @@ export function HomeScreen() {
         <Hero car={carData} summary={summarize(assessed)} />
         <ServiceList
           items={assessed}
-          onDone={(id) => setItems(markDone(items, id, carData.mileage, today))}
+          onDone={(id) => setItems((current) => markDone(current, id, carData.mileage, today))}
         />
       </ScrollView>
       {/* Keeps the status bar readable when text scrolls below it. */}
