@@ -5,7 +5,7 @@ The home screen of a driver app. It shows the car status, the service items that
 - **Users:** car owners.
 - **Platform and stack:** iOS and Android, with Expo, React Native and TypeScript. The data is local JSON. There is no backend.
 
-The app does not have the drawer yet.
+The drawer does not show the monthly costs yet.
 
 ## Run
 
