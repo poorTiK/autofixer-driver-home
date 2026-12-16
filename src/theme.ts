@@ -3,6 +3,7 @@ export const colors = {
   // Not "transparent", which is black: the fade must keep the background hue.
   backgroundClear: '#0B0E1100',
   surface: '#161B20',
+  surfaceRaised: '#212830',
   text: '#F3F5F7',
   textMuted: '#9BA7B3',
   ok: '#62C9A0',
@@ -13,6 +14,10 @@ export const colors = {
 export const spacing = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
 export const radius = { row: 12 } as const;
+
+export const motion = {
+  press: { scale: 0.97, duration: 120 },
+} as const;
 
 export const typography = {
   large: { fontSize: 28, fontWeight: '600' },
