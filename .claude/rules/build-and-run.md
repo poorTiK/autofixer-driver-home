@@ -2,7 +2,7 @@
 
 The `implement-issue` skill runs every command in the "Build" and "Test" sections before it opens a PR. Give each command in a code block, ready to run from the repo root.
 
-The first code ticket adds the Expo app, TypeScript, `jest-expo`, `jest` and `@types/jest`. Until then, these commands do not work. In a new clone, run `npm install` first.
+In a new clone, run `npm install` first.
 
 ## Build
 
