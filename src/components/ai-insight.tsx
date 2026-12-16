@@ -4,15 +4,17 @@ import { Fragment, useRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { tipsData } from '../data';
+import { monthlyCostsData, tipsData } from '../data';
+import { monthlyCosts } from '../domain/costs';
 import { pickTip, type Tip } from '../domain/tip';
 import { colors, radius, sizes, spacing, typography } from '../theme';
+import { CostChart } from './cost-chart';
 import { Drawer, DrawerItem } from './drawer';
 import { PressScale } from './press-scale';
 
-type Props = { open: boolean; onOpenChange: (open: boolean) => void };
+type Props = { today: Date; open: boolean; onOpenChange: (open: boolean) => void };
 
-export function AiInsight({ open, onOpenChange }: Props) {
+export function AiInsight({ today, open, onOpenChange }: Props) {
   const insets = useSafeAreaInsets();
   const [tip, setTip] = useState<Tip>();
   const title = useRef<ComponentRef<typeof Text>>(null);
@@ -74,6 +76,9 @@ export function AiInsight({ open, onOpenChange }: Props) {
               <Text dynamicTypeRamp="body" style={styles.tipText}>
                 {tip.text}
               </Text>
+            </DrawerItem>
+            <DrawerItem index={3}>
+              <CostChart costs={monthlyCosts(monthlyCostsData, today)} />
             </DrawerItem>
           </Fragment>
         )}

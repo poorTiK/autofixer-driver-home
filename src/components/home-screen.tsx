@@ -36,7 +36,7 @@ export function HomeScreen() {
         pointerEvents="none"
         style={[styles.statusBarFade, { height: insets.top + spacing.l }]}
       />
-      <AiInsight open={insightOpen} onOpenChange={setInsightOpen} />
+      <AiInsight today={today} open={insightOpen} onOpenChange={setInsightOpen} />
     </View>
   );
 }
