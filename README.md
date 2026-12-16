@@ -1,13 +1,15 @@
 # Autofixer Driver Home
 
-The home screen of a driver app. It shows the car status, the service items that need attention, and an "AI Insights" drawer.
+The home screen of a driver app. It shows the car status, the service items that need attention, and an "AI insight" drawer.
 
 - **Users:** car owners.
 - **Platform and stack:** iOS and Android, with Expo, React Native and TypeScript. The data is local JSON. There is no backend.
 
-## Build and test
+The app does not have the drawer yet.
 
-The repo has no app code yet. The first code ticket makes these commands work.
+## Run
+
+You need Expo Go for SDK 58 on an iOS or Android device, or on a simulator.
 
 1. Install the dependencies:
 
@@ -15,13 +17,23 @@ The repo has no app code yet. The first code ticket makes these commands work.
    npm install
    ```
 
-2. Check the types:
+2. Start the development server:
+
+   ```bash
+   npx expo start
+   ```
+
+3. Scan the QR code with the phone, or press `i` to open the iOS Simulator.
+
+## Build and test
+
+1. Check the types:
 
    ```bash
    npx tsc --noEmit
    ```
 
-3. Run the tests:
+2. Run the tests:
 
    ```bash
    npx jest

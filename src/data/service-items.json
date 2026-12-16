@@ -1,0 +1,24 @@
+[
+  {
+    "id": "oil",
+    "name": "Oil",
+    "distance": { "interval": 15000, "lastService": 68000 },
+    "time": { "interval": 365, "lastServiceDaysAgo": 300 }
+  },
+  {
+    "id": "brakePads",
+    "name": "Brake pads",
+    "distance": { "interval": 40000, "lastService": 62000 }
+  },
+  {
+    "id": "technicalInspection",
+    "name": "Technical inspection",
+    "time": { "interval": 365, "lastServiceDaysAgo": 345 }
+  },
+  {
+    "id": "tyres",
+    "name": "Tyres",
+    "distance": { "interval": 40000, "lastService": 60000 },
+    "time": { "interval": 1825, "lastServiceDaysAgo": 700 }
+  }
+]

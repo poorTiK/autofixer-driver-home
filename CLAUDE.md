@@ -4,7 +4,7 @@ This file gives guidance to Claude Code (claude.ai/code) for work in this reposi
 
 ## Project
 
-The home screen of a driver app. It shows the car status, the service items that need attention, and an "AI Insights" drawer.
+The home screen of a driver app. It shows the car status, the service items that need attention, and an "AI insight" drawer.
 
 - **Users:** Car owners.
 - **Platform and stack:** iOS and Android, with Expo, React Native and TypeScript. The data is local JSON. There is no backend.

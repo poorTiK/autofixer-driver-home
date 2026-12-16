@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Autofixer Driver Home",
+    "slug": "autofixer-driver-home",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-image",
+      "expo-font"
+    ]
+  }
+}
