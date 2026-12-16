@@ -59,8 +59,7 @@ export const sizes = {
   drawerHandle: { width: 36, height: 4 },
   tipPanel: 160,
   tipIcon: 72,
-  // The tallest bar.
-  chartBar: 96,
+  chartBarMaxHeight: 96,
   // The narrowest chart column at the default text size.
-  chartColumn: 40,
+  chartColumn: 44,
 } as const;

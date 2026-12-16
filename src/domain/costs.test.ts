@@ -1,5 +1,5 @@
 import { monthlyCostsData } from '../data';
-import { monthlyCosts } from './costs';
+import { formatEuros, monthlyCosts } from './costs';
 
 const amounts = [95, 180, 60, 310, 85, 122];
 const month = (year: number, monthIndex: number) => new Date(year, monthIndex, 1);
@@ -37,7 +37,12 @@ describe('monthly costs', () => {
   });
 });
 
+test('an amount is in euros, with a separator for thousands', () => {
+  expect(formatEuros(95)).toBe('€95');
+  expect(formatEuros(1_200)).toBe('€1,200');
+});
+
 test('the data gives an average of €142', () => {
   expect(monthlyCostsData).toHaveLength(6);
-  expect(monthlyCosts(monthlyCostsData, new Date()).average).toBe(142);
+  expect(monthlyCosts(monthlyCostsData, new Date(2026, 11, 16)).average).toBe(142);
 });

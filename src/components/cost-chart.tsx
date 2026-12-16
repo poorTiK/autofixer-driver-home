@@ -1,6 +1,6 @@
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import type { MonthlyCosts } from '../domain/costs';
+import { formatEuros, type MonthlyCosts } from '../domain/costs';
 import { colors, sizes, spacing, typography } from '../theme';
 
 export function CostChart({ costs }: { costs: MonthlyCosts }) {
@@ -14,21 +14,21 @@ export function CostChart({ costs }: { costs: MonthlyCosts }) {
   return (
     <View style={styles.chart}>
       <Text accessibilityRole="header" dynamicTypeRamp="body" style={styles.title}>
-        Average: €{costs.average} per month
+        Average: {formatEuros(costs.average)} per month
       </Text>
       <View style={styles.bars}>
         {costs.months.map(({ month, amount }) => (
           <View
             key={month.getTime()}
             accessible
-            accessibilityLabel={`${month.toLocaleDateString('en-US', { month: 'long' })}, €${amount}`}
+            accessibilityLabel={`${month.toLocaleDateString('en-US', { month: 'long' })}, ${formatEuros(amount)}`}
             // Rounded down, because a fraction can move the last column to the next row.
             style={[styles.column, { width: `${Math.floor(100 / columns)}%` }]}
           >
             <Text dynamicTypeRamp="footnote" style={styles.amount}>
-              €{amount}
+              {formatEuros(amount)}
             </Text>
-            <View style={[styles.bar, { height: (amount / max) * sizes.chartBar }]} />
+            <View style={[styles.bar, { height: (amount / max) * sizes.chartBarMaxHeight }]} />
             <Text dynamicTypeRamp="footnote" style={styles.month}>
               {month.toLocaleDateString('en-US', { month: 'short' })}
             </Text>

@@ -11,3 +11,5 @@ export function monthlyCosts(amounts: number[], today: Date): MonthlyCosts {
   const total = amounts.reduce((sum, amount) => sum + amount, 0);
   return { months, average: Math.round(total / amounts.length) };
 }
+
+export const formatEuros = (amount: number) => `€${amount.toLocaleString('en-US')}`;
