@@ -4,6 +4,7 @@ import {
   createServiceItems,
   describeItem,
   describeLimit,
+  markDone,
   summarize,
   type ServiceItem,
 } from './service';
@@ -142,7 +143,12 @@ describe('summary', () => {
   });
 
   test('says that the car is OK only when every item is ok', () => {
-    expect(summaryOf(1_501, 20_000)).toEqual({ status: 'ok', text: 'Your car is OK' });
+    expect(summaryOf(1_501, 20_000)).toMatchObject({ status: 'ok', text: 'Your car is OK' });
+  });
+
+  test('names the next service only when every item is ok', () => {
+    expect(summaryOf(20_000, 1_501).next).toBe('Next: brake pads in 1,501 km');
+    expect(summaryOf(20_000, 1_500).next).toBeUndefined();
   });
 });
 
@@ -162,6 +168,58 @@ describe('data at launch', () => {
       ['Brake pads', 'ok', 'Due in 17,800 km'],
     ]);
     expect(summarize(assessed)).toEqual({ status: 'overdue', text: '2 things need attention' });
+  });
+});
+
+describe('Done', () => {
+  const atLaunch = createServiceItems(serviceItemsData, today);
+  const listOf = (items: ServiceItem[]) =>
+    assessServiceItems(items, carData.mileage, today).map(({ item, limit }) => [
+      item.name,
+      limit.status,
+      describeLimit(limit),
+    ]);
+  const summaryOf = (items: ServiceItem[]) =>
+    summarize(assessServiceItems(items, carData.mileage, today));
+
+  test('sets the last service to the current mileage and today', () => {
+    const [oil, ...others] = markDone(atLaunch, 'oil', carData.mileage, today);
+
+    expect(oil.distance).toEqual({ interval: 15_000, lastService: 84_200 });
+    expect(oil.time).toEqual({ interval: 365, lastService: today });
+    expect(others).toEqual(atLaunch.slice(1));
+  });
+
+  test('gives an item with one limit no second limit', () => {
+    const item = distanceItem(-1);
+
+    expect(markDone([item], item.id, mileage, today)).toEqual([
+      { ...item, distance: { interval: 40_000, lastService: 84_200 } },
+    ]);
+  });
+
+  test('updates the status, the sort order and the summary after each item', () => {
+    const oilDone = markDone(atLaunch, 'oil', carData.mileage, today);
+    expect(listOf(oilDone)).toEqual([
+      ['Technical inspection', 'soon', 'Due in 20 days'],
+      ['Tyres', 'ok', 'Due in 15,800 km'],
+      ['Brake pads', 'ok', 'Due in 17,800 km'],
+      ['Oil', 'ok', 'Due in 15,000 km'],
+    ]);
+    expect(summaryOf(oilDone)).toEqual({ status: 'soon', text: '1 thing needs attention' });
+
+    const allDone = markDone(oilDone, 'technicalInspection', carData.mileage, today);
+    expect(listOf(allDone)).toEqual([
+      ['Tyres', 'ok', 'Due in 15,800 km'],
+      ['Brake pads', 'ok', 'Due in 17,800 km'],
+      ['Oil', 'ok', 'Due in 15,000 km'],
+      ['Technical inspection', 'ok', 'Due in 365 days'],
+    ]);
+    expect(summaryOf(allDone)).toEqual({
+      status: 'ok',
+      text: 'Your car is OK',
+      next: 'Next: tyres in 15,800 km',
+    });
   });
 });
 

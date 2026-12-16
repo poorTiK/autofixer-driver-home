@@ -15,7 +15,7 @@ export type Limit = { unit: 'km' | 'days'; status: Status; remaining: number; us
 
 export type AssessedItem = { item: ServiceItem; limit: Limit };
 
-export type Summary = { status: Status; text: string };
+export type Summary = { status: Status; text: string; next?: string };
 
 const SEVERITY: Record<Status, number> = { overdue: 2, soon: 1, ok: 0 };
 const SOON = { km: 1_500, days: 30 };
@@ -63,10 +63,30 @@ export function assessServiceItems(
   return assessed.sort((a, b) => byUrgency(a.limit, b.limit));
 }
 
+export function markDone(
+  items: ServiceItem[],
+  id: ServiceItem['id'],
+  mileage: number,
+  today: Date,
+): ServiceItem[] {
+  return items.map((item) => {
+    if (item.id !== id) return item;
+    return {
+      ...item,
+      distance: item.distance && { ...item.distance, lastService: mileage },
+      time: item.time && { ...item.time, lastService: today },
+    };
+  });
+}
+
 export function summarize(assessed: AssessedItem[]): Summary {
   const statuses = assessed.map(({ limit }) => limit.status);
   const count = statuses.filter((status) => status !== 'ok').length;
-  if (count === 0) return { status: 'ok', text: 'Your car is OK' };
+  if (count === 0) {
+    const { item, limit } = assessed[0];
+    const next = `Next: ${item.name.toLowerCase()} in ${formatRemaining(limit)}`;
+    return { status: 'ok', text: 'Your car is OK', next };
+  }
   return {
     status: statuses.includes('overdue') ? 'overdue' : 'soon',
     text: count === 1 ? '1 thing needs attention' : `${count} things need attention`,
@@ -77,9 +97,12 @@ export const formatKm = (km: number) => `${km.toLocaleString('en-US')} km`;
 
 const formatDays = (days: number) => `${days.toLocaleString('en-US')} ${days === 1 ? 'day' : 'days'}`;
 
-export function describeLimit({ unit, remaining }: Limit): string {
-  const amount = (unit === 'km' ? formatKm : formatDays)(Math.abs(remaining));
-  return remaining < 0 ? `Overdue by ${amount}` : `Due in ${amount}`;
+const formatRemaining = ({ unit, remaining }: Limit) =>
+  (unit === 'km' ? formatKm : formatDays)(Math.abs(remaining));
+
+export function describeLimit(limit: Limit): string {
+  const amount = formatRemaining(limit);
+  return limit.remaining < 0 ? `Overdue by ${amount}` : `Due in ${amount}`;
 }
 
 export function describeItem({ item, limit }: AssessedItem): string {
