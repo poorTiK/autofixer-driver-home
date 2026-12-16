@@ -26,7 +26,7 @@ const timeItem = (remainingDays: number): ServiceItem => ({
   time: { interval: 365, lastService: daysBefore(today, 365 - remainingDays) },
 });
 
-const statusOf = (item: ServiceItem) => assessServiceItems([item], mileage, today)[0].limit.status;
+const assess = (item: ServiceItem, on = today) => assessServiceItems([item], mileage, on)[0];
 
 describe('status of an item with only a distance limit', () => {
   test.each([
@@ -35,7 +35,7 @@ describe('status of an item with only a distance limit', () => {
     [1_500, 'soon'],
     [1_501, 'ok'],
   ])('is correct with %i km left', (remainingKm, status) => {
-    expect(statusOf(distanceItem(remainingKm))).toBe(status);
+    expect(assess(distanceItem(remainingKm)).limit.status).toBe(status);
   });
 });
 
@@ -46,7 +46,7 @@ describe('status of an item with only a time limit', () => {
     [30, 'soon'],
     [31, 'ok'],
   ])('is correct with %i days left', (remainingDays, status) => {
-    expect(statusOf(timeItem(remainingDays))).toBe(status);
+    expect(assess(timeItem(remainingDays)).limit.status).toBe(status);
   });
 
   test('counts whole calendar days, not hours', () => {
@@ -58,8 +58,8 @@ describe('status of an item with only a time limit', () => {
     const lateToday = new Date(2026, 11, 16, 23, 59);
     const earlyTomorrow = new Date(2026, 11, 17, 0, 1);
 
-    expect(assessServiceItems([item], mileage, lateToday)[0].limit.remaining).toBe(0);
-    expect(assessServiceItems([item], mileage, earlyTomorrow)[0].limit.remaining).toBe(-1);
+    expect(assess(item, lateToday).limit.remaining).toBe(0);
+    expect(assess(item, earlyTomorrow).limit.remaining).toBe(-1);
   });
 
   test('counts a day with a clock change as one day', () => {
@@ -69,7 +69,7 @@ describe('status of an item with only a time limit', () => {
       time: { interval: 365, lastService: new Date(2026, 2, 1) },
     };
 
-    expect(assessServiceItems([item], mileage, new Date(2026, 3, 1))[0].limit.remaining).toBe(334);
+    expect(assess(item, new Date(2026, 3, 1)).limit.remaining).toBe(334);
   });
 });
 
@@ -80,7 +80,7 @@ describe('limit in the row of an item with two limits', () => {
     distance: { interval: 15_000, lastService: mileage - usedKm },
     time: { interval: 365, lastService: daysBefore(today, usedDays) },
   });
-  const limitOf = (item: ServiceItem) => assessServiceItems([item], mileage, today)[0].limit;
+  const limitOf = (item: ServiceItem) => assess(item).limit;
 
   test('is the limit with the worse status', () => {
     expect(limitOf(oil(1_000, 400))).toMatchObject({ unit: 'days', status: 'overdue' });
@@ -166,22 +166,16 @@ describe('data at launch', () => {
 });
 
 describe('text of a limit', () => {
-  const textOf = (item: ServiceItem) =>
-    describeLimit(assessServiceItems([item], mileage, today)[0].limit);
-
   test('uses the singular for one day', () => {
-    expect(textOf(timeItem(1))).toBe('Due in 1 day');
-    expect(textOf(timeItem(-1))).toBe('Overdue by 1 day');
+    expect(describeLimit(assess(timeItem(1)).limit)).toBe('Due in 1 day');
+    expect(describeLimit(assess(timeItem(-1)).limit)).toBe('Overdue by 1 day');
   });
 });
 
 describe('sentence for the screen reader', () => {
-  const sentenceOf = (item: ServiceItem) =>
-    describeItem(assessServiceItems([item], mileage, today)[0]);
-
   test('includes the status one time', () => {
-    expect(sentenceOf(distanceItem(-1_200))).toBe('Brake pads: overdue by 1,200 km.');
-    expect(sentenceOf(timeItem(20))).toBe('Technical inspection: soon, due in 20 days.');
-    expect(sentenceOf(distanceItem(17_800))).toBe('Brake pads: ok, due in 17,800 km.');
+    expect(describeItem(assess(distanceItem(-1_200)))).toBe('Brake pads: overdue by 1,200 km.');
+    expect(describeItem(assess(timeItem(20)))).toBe('Technical inspection: soon, due in 20 days.');
+    expect(describeItem(assess(distanceItem(17_800)))).toBe('Brake pads: ok, due in 17,800 km.');
   });
 });

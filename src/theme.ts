@@ -25,8 +25,7 @@ export const sizes = {
   icon: 24,
   statusDot: 8,
   heroAspectRatio: 1.15,
-  // The parts of the photo height where the fade starts and ends. With the overlap, they keep the
-  // summary at 3:1 or more over the bright line in the photo, on phones 320 pt wide and wider.
+  // Start and end, as parts of the photo height. A weaker fade puts the summary below 3:1 contrast.
   heroFade: [0.4, 0.8],
   heroTextOverlap: 88,
 } as const;

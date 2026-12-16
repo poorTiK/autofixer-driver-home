@@ -2,12 +2,12 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { formatKm, type Status } from '../domain/service';
+import { formatKm, type Summary } from '../domain/service';
 import { colors, sizes, spacing, typography } from '../theme';
 
 type Props = {
   car: { make: string; model: string; mileage: number };
-  summary: { status: Status; text: string };
+  summary: Summary;
 };
 
 export function Hero({ car, summary }: Props) {

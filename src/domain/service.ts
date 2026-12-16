@@ -15,6 +15,8 @@ export type Limit = { unit: 'km' | 'days'; status: Status; remaining: number; us
 
 export type AssessedItem = { item: ServiceItem; limit: Limit };
 
+export type Summary = { status: Status; text: string };
+
 const SEVERITY: Record<Status, number> = { overdue: 2, soon: 1, ok: 0 };
 const SOON = { km: 1_500, days: 30 };
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -61,7 +63,7 @@ export function assessServiceItems(
   return assessed.sort((a, b) => byUrgency(a.limit, b.limit));
 }
 
-export function summarize(assessed: AssessedItem[]): { status: Status; text: string } {
+export function summarize(assessed: AssessedItem[]): Summary {
   const statuses = assessed.map(({ limit }) => limit.status);
   const count = statuses.filter((status) => status !== 'ok').length;
   if (count === 0) return { status: 'ok', text: 'Your car is OK' };
